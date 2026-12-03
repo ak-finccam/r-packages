@@ -28,6 +28,15 @@ MD5sum: cb365323423be708f05712e15c94b9b8
 NeedsCompilation: yes
 File: azidentity_1.2.0.tar.gz
 
+Package: isocurrencies
+Version: 0.1.0
+Depends: R (>= 3.5.0)
+Suggests: roxygen2 (< 9.0.0), roxygen2 (>= 8.1.2), testthat (>= 3.0.0)
+License: MIT + file LICENSE
+MD5sum: be5cb25d74b6acf8fba619e10cdc9840
+NeedsCompilation: no
+File: isocurrencies_0.1.0.tar.gz
+
 Package: polars
 Version: 1.15.0
 Depends: R (>= 4.3)
