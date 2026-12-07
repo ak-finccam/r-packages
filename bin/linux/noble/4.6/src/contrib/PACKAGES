@@ -19,3 +19,18 @@ MD5sum: 539472e7eda70bb3b54aea70ee47beb3
 NeedsCompilation: yes
 Built: R 4.6.1; x86_64-pc-linux-gnu; 2026-09-29 12:47:59 UTC; unix
 File: azidentity_1.2.0.tar.gz
+
+Package: polars
+Version: 1.15.0
+Depends: R (>= 4.3)
+Imports: rlang (>= 1.2.0), S7 (>= 0.2.1)
+Suggests: arrow, bit64, blob, carrier (>= 0.2.0), cli, clock, curl,
+        data.table, ggplot2, hms, jsonlite, knitr, mirai (>= 2.3.0),
+        nanoarrow (>= 0.6.0), nycflights13, patrick (>= 0.3.0), pillar,
+        pkgload, purrr (>= 1.1.0), reticulate (>= 1.43.0), rmarkdown,
+        testthat (>= 3.3.2), tibble (>= 3.3.0), vctrs, withr
+License: MIT + file LICENSE
+MD5sum: 7bcb44d00c1b8f9c92ea8417e3ab8d1b
+NeedsCompilation: yes
+Built: R 4.6.1; x86_64-pc-linux-gnu; 2026-12-07 10:24:26 UTC; unix
+File: polars_1.15.0.tar.gz

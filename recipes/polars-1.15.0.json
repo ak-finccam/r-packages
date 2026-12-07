@@ -48,5 +48,44 @@
     "sha256": "66c28fb0cd6b8af20fd8e26bd3d5cc990c306c3a84acea5c359ba302f656c2b9",
     "bytes": 267284613,
     "modifications": "Added license notices; the static library is unchanged."
+  },
+  "windowsRust": {
+    "url": "https://github.com/pola-rs/r-polars/releases/download/lib-v1.15.0-rc.1/libr_polars-1.15.0-rc.1-x86_64-pc-windows-gnu.tar.gz",
+    "filename": "libr_polars-1.15.0-rc.1-x86_64-pc-windows-gnu.tar.gz",
+    "sha256": "15c7b71283c9a88ccb02c3bb5e35d75b5380e903f1810340cb9d0b32569c86eb"
+  },
+  "r46": {
+    "linuxBuild": {
+      "image": "posit/r-base:4.6.1-noble with the packages of finccam-engine docker/Dockerfile, built locally (image sha256:643cfe8535be8d9eac7570fa6c77005f2adb9054f37ba7085f41182c71063554); no R 4.6 image existed in finccam's ACR yet",
+      "r": "4.6.1",
+      "distribution": "Ubuntu 24.04.5 LTS (noble)",
+      "architecture": "x86_64",
+      "rlang": "1.3.0",
+      "S7": "0.2.2",
+      "rustCompiler": "not installed",
+      "networkDuringBuild": "disabled"
+    },
+    "windowsBuild": {
+      "workflow": ".github/workflows/build-polars-windows.yml",
+      "run": "https://github.com/ak-finccam/r-packages/actions/runs/47798672424",
+      "runner": "windows-2022",
+      "r": "4.6.1",
+      "rlang": "1.3.0",
+      "S7": "0.2.2",
+      "rustCompiler": "not installed"
+    },
+    "modifications": "Both archives are built from the retained source package and upstream's Rust static libraries, with license notices included.",
+    "published": [
+      {
+        "path": "bin/windows/contrib/4.6/polars_1.15.0.zip",
+        "sha256": "b9d5c91a9ce4c2829c78413bcb2181d363f8394863152a1fad31c1b88b21c94b",
+        "bytes": 40296156
+      },
+      {
+        "path": "bin/linux/noble/4.6/src/contrib/polars_1.15.0.tar.gz",
+        "sha256": "dec503f5ae9478f9e1980a90c2046c51ffd10dceeca450cd577ecabcb8c8596c",
+        "bytes": 50328298
+      }
+    ]
   }
 }
