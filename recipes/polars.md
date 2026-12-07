@@ -49,7 +49,7 @@ Use Python 3.11+, curl, R 4.5 and Docker; the Linux build requires access to fin
      "licenses/polars/$version" "$work/library" "$work/artifacts"
    ```
 
-   Set `POLARS_BUILD_R_VERSION` to the R version of the image, such as `-e POLARS_BUILD_R_VERSION=4.5.2` in the second `docker run`. `build-linux.sh` verifies that R version, rlang **1.3.0**, S7 **0.2.2**, Noble and x86-64 before building. When updating, choose and pin the new build/dependency versions deliberately, update these assertions, the Rust filename, and the JSON's `linuxBuild` record. An R, distro or architecture upgrade needs its own verified binary/repository path.
+   `build-linux.sh` verifies R **4.5.2**, or the R version in `POLARS_BUILD_R_VERSION`, such as `-e POLARS_BUILD_R_VERSION=4.6.1` in the second `docker run`. It also verifies rlang **1.3.0**, S7 **0.2.2**, Noble and x86-64 before building. When updating, choose and pin the new build/dependency versions deliberately, update these assertions, the Rust filename, and the JSON's `linuxBuild` record. An R, distro or architecture upgrade needs its own verified binary/repository path.
 
 4. Stage the files and regenerate indexes:
 
