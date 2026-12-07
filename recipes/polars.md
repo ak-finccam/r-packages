@@ -60,6 +60,8 @@ Use Python 3.11+, curl, R 4.5 and Docker; the Linux build requires access to fin
 
    Staging refuses to overwrite an existing archive unless it matches the recorded checksum. Keep previous versions and use a new version for changed package code. For a new release, copy the generated input/build metadata into `recipes/polars-$version.json` and record the tested image/dependencies. The index script retains all versions and excludes legacy Linux binary archives from the source index.
 
+   `stage.py` stages only the R 4.5 binaries, into the `4.5` folders. Never pass it a binary built with R 4.6. Copy the R 4.6 binaries by hand instead: the Windows zip from the workflow to `bin/windows/contrib/4.6/`, and the Linux build `polars_<version>_R_x86_64-pc-linux-gnu.tar.gz` to `bin/linux/noble/4.6/src/contrib/polars_<version>.tar.gz`. Then run `update-indexes.R`, which rebuilds the indexes of both R versions, and record the archives in the JSON's `r46` entry.
+
 5. Install the staged Windows/Linux binaries into fresh libraries and run `Rscript -e 'source("scripts/polars/smoke-test.R")'` with the verification library first in `.libPaths()`. Update its expected version when upgrading. Also verify an empty-cache `renv::restore()` from the hosted repository, so a warm cache cannot hide broken hosting.
 
 6. Commit and push the repository files. Publish `.build/polars/$version/release-assets/*` as assets of a GitHub release named `polars-$version`, with the license texts and checksums. The large Rust archive belongs in Releases, not Git. Wait for GitHub Pages and verify the published checksums before updating the engine's lockfile. Do not replace assets in a published release.
