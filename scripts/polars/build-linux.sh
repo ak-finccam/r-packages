@@ -14,7 +14,9 @@ output=$(realpath "$5")
 
 . /etc/os-release
 [[ "$ID" == ubuntu && "$VERSION_CODENAME" == noble && "$(uname -m)" == x86_64 ]]
-Rscript -e 'stopifnot(getRversion() == "4.5.2", packageVersion("rlang") == "1.3.0", packageVersion("S7") == "0.2.2")'
+# The R version of the base image. R 4.5 binaries were built with 4.5.2, R 4.6 binaries with 4.6.1.
+r_version=${POLARS_BUILD_R_VERSION:-4.5.2}
+Rscript -e 'stopifnot(getRversion() == commandArgs(TRUE)[[1]], packageVersion("rlang") == "1.3.0", packageVersion("S7") == "0.2.2")' "$r_version"
 
 build=$(mktemp -d)
 cd "$build"

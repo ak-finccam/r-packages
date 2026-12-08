@@ -1,0 +1,70 @@
+# Builds the Windows x86-64 binary of polars 1.15.0 for R 4.6 and uploads it as a workflow
+# artifact. It does not publish. It builds from the retained source package and upstream's
+# prebuilt Rust library, with no Rust compiler, as the Linux build in recipes/polars.md does.
+# Run it by hand from the Actions tab. See recipes/polars.md.
+
+name: Build polars 1.15.0 for Windows R 4.6
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
+    env:
+      RUST_URL: https://github.com/pola-rs/r-polars/releases/download/lib-v1.15.0-rc.1/libr_polars-1.15.0-rc.1-x86_64-pc-windows-gnu.tar.gz
+      RUST_SHA256: 15c7b71283c9a88ccb02c3bb5e35d75b5380e903f1810340cb9d0b32569c86eb
+      SOURCE_SHA256: 809b1b296ef76a39b8df8158744976fae60d8b48a3e06f81764f32413f2078f9
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.6.1"
+
+      - name: Install build dependencies at the engine's versions
+        run: |
+          # A dated snapshot, so that a later rlang release does not change the build.
+          Rscript -e "install.packages('rlang', repos = 'https://packagemanager.posit.co/cran/2026-12-01')"
+          Rscript -e "install.packages('https://cloud.r-project.org/src/contrib/Archive/S7/S7_0.2.2.tar.gz', repos = NULL, type = 'source')"
+          Rscript -e 'stopifnot(getRversion() == "4.6.1", packageVersion("rlang") == "1.3.0", packageVersion("S7") == "0.2.2")'
+
+      - name: Build binary
+        run: |
+          set -euo pipefail
+          echo "$SOURCE_SHA256  src/contrib/polars_1.15.0.tar.gz" | sha256sum -c -
+          # A Unix-style path: tar reads "D:" in a Windows path as a remote host.
+          build="$(cygpath -u "$RUNNER_TEMP")/build"
+          mkdir -p "$build/library"
+          curl -fsSL -o "$build/rust.tar.gz" "$RUST_URL"
+          echo "$RUST_SHA256  $build/rust.tar.gz" | sha256sum -c -
+          tar -xzf src/contrib/polars_1.15.0.tar.gz -C "$build" --no-same-owner
+          tar -xzf "$build/rust.tar.gz" -C "$build" --no-same-owner
+          mkdir -p "$build/polars/inst/licenses"
+          cp licenses/polars/1.15.0/*.txt "$build/polars/inst/licenses/"
+          export LIBR_POLARS_BUILD=false
+          export LIBR_POLARS_PATH="$(cygpath -m "$build/libr_polars.a")"
+          test -s "$build/libr_polars.a"
+          cd "$build"
+          R CMD INSTALL --build --library=library polars
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp polars_1.15.0.zip "$GITHUB_WORKSPACE/out/"
+          unzip -p polars_1.15.0.zip polars/DESCRIPTION | grep '^Built:'
+
+      - name: Smoke test in a fresh library
+        run: |
+          set -euo pipefail
+          lib="$RUNNER_TEMP/verify"
+          mkdir -p "$lib"
+          Rscript -e "install.packages('out/polars_1.15.0.zip', lib = '$(cygpath -m "$lib")', repos = NULL, type = 'win.binary')"
+          Rscript -e ".libPaths(c('$(cygpath -m "$lib")', .libPaths())); source('scripts/polars/smoke-test.R')"
+          sha256sum out/polars_1.15.0.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: polars-1.15.0-windows-r-4.6
+          path: out/polars_1.15.0.zip
+          if-no-files-found: error
