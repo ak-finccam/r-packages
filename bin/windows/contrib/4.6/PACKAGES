@@ -28,3 +28,12 @@ Suggests: arrow, bit64, blob, carrier (>= 0.2.0), cli, clock, curl,
 License: MIT + file LICENSE
 Archs: x64
 File: polars_1.15.0.zip
+
+Package: sentry.sdk
+Version: 0.1.2
+Depends: R (>= 4.2)
+Imports: R6
+Suggests: lgr, plumber
+License: MIT + file LICENSE
+Archs: x64
+File: sentry.sdk_0.1.2.zip
