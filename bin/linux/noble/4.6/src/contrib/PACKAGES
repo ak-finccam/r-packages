@@ -34,3 +34,14 @@ MD5sum: 7bcb44d00c1b8f9c92ea8417e3ab8d1b
 NeedsCompilation: yes
 Built: R 4.6.1; x86_64-pc-linux-gnu; 2026-12-07 10:24:26 UTC; unix
 File: polars_1.15.0.tar.gz
+
+Package: sentry.sdk
+Version: 0.1.2
+Depends: R (>= 4.2)
+Imports: R6
+Suggests: lgr, plumber
+License: MIT + file LICENSE
+MD5sum: a19a7a19fbd83070f0ac391b64b1b315
+NeedsCompilation: yes
+Built: R 4.6.1; x86_64-pc-linux-gnu; 2026-12-08 15:25:35 UTC; unix
+File: sentry.sdk_0.1.2.tar.gz
