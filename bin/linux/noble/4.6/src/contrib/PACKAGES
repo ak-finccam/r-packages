@@ -35,6 +35,18 @@ NeedsCompilation: yes
 Built: R 4.6.1; x86_64-pc-linux-gnu; 2026-12-07 10:24:26 UTC; unix
 File: polars_1.15.0.tar.gz
 
+Package: Rblpapi
+Version: 0.3.16.9004
+Imports: Rcpp (>= 0.11.0), utils
+LinkingTo: Rcpp, BH
+Suggests: xts, zoo, data.table, simplermarkdown, tinytest, jsonlite,
+        RcppSimdJson
+License: file LICENSE
+MD5sum: 44bbc9f0fb1fb4a4bcde60a67ffb3131
+NeedsCompilation: yes
+Built: R 4.6.2; x86_64-pc-linux-gnu; 2026-12-08 17:26:52 UTC; unix
+File: Rblpapi_0.3.16.9004.tar.gz
+
 Package: sentry.sdk
 Version: 0.1.2
 Depends: R (>= 4.2)
