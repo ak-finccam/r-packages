@@ -1,0 +1,103 @@
+Package: azidentity
+Version: 1.0.0
+Depends: R (>= 4.2)
+Suggests: devtools (< 3.0.0), devtools (>= 2.5.2), rextendr (< 1.0.0),
+        rextendr (>= 0.5.0)
+License: MIT + file LICENSE
+MD5sum: 0314eb84dd7e1b5030fc38ddbee73309
+NeedsCompilation: yes
+Built: R 4.5.2; x86_64-pc-linux-gnu; 2026-09-21 13:13:46 UTC; unix
+File: azidentity_1.0.0.tar.gz
+
+Package: azidentity
+Version: 1.1.0
+Depends: R (>= 4.2)
+Suggests: devtools (< 3.0.0), devtools (>= 2.5.2), rextendr (< 1.0.0),
+        rextendr (>= 0.5.0)
+License: MIT + file LICENSE
+MD5sum: 6ada7fe78f2ae0889dc2c34ca56176bd
+NeedsCompilation: yes
+Built: R 4.5.3; x86_64-pc-linux-gnu; 2026-09-21 15:00:59 UTC; unix
+File: azidentity_1.1.0.tar.gz
+
+Package: azidentity
+Version: 1.2.0
+Depends: R (>= 4.2)
+Suggests: devtools (< 3.0.0), devtools (>= 2.5.2), rextendr (< 1.0.0),
+        rextendr (>= 0.5.0)
+License: MIT + file LICENSE
+MD5sum: 2833fc2535ac5f9ed8d7368f7098d199
+NeedsCompilation: yes
+Built: R 4.5.3; x86_64-pc-linux-gnu; 2026-09-29 12:47:45 UTC; unix
+File: azidentity_1.2.0.tar.gz
+
+Package: polars
+Version: 1.15.0
+Depends: R (>= 4.3)
+Imports: rlang (>= 1.2.0), S7 (>= 0.2.1)
+Suggests: arrow, bit64, blob, carrier (>= 0.2.0), cli, clock, curl,
+        data.table, ggplot2, hms, jsonlite, knitr, mirai (>= 2.3.0),
+        nanoarrow (>= 0.6.0), nycflights13, patrick (>= 0.3.0), pillar,
+        pkgload, purrr (>= 1.1.0), reticulate (>= 1.43.0), rmarkdown,
+        testthat (>= 3.3.2), tibble (>= 3.3.0), vctrs, withr
+License: MIT + file LICENSE
+MD5sum: befd3a4ceceda4d026f7ececb55fa990
+NeedsCompilation: yes
+Built: R 4.5.2; x86_64-pc-linux-gnu; 2026-09-10 15:33:50 UTC; unix
+File: polars_1.15.0.tar.gz
+
+Package: Rblpapi
+Version: 0.3.16.9004
+Imports: Rcpp (>= 0.11.0), utils
+LinkingTo: Rcpp, BH
+Suggests: xts, zoo, data.table, simplermarkdown, tinytest, jsonlite,
+        RcppSimdJson
+License: file LICENSE
+MD5sum: 5e88ca49aa862492ec62c6a4385cf1b0
+NeedsCompilation: yes
+Built: R 4.5.3; x86_64-pc-linux-gnu; 2026-09-29 08:39:56 UTC; unix
+File: Rblpapi_0.3.16.9004.tar.gz
+
+Package: sentry.sdk
+Version: 0.1.1
+Depends: R (>= 4.2)
+Imports: R6
+Suggests: lgr, plumber
+License: MIT + file LICENSE
+MD5sum: 4dd2b3a747b97ae9475a6ea58ad89419
+NeedsCompilation: yes
+Built: R 4.5.2; x86_64-pc-linux-gnu; 2026-11-26 16:11:59 UTC; unix
+File: sentry.sdk_0.1.1.tar.gz
+
+Package: sentry.sdk
+Version: 0.1.2
+Depends: R (>= 4.2)
+Imports: R6
+Suggests: lgr, plumber
+License: MIT + file LICENSE
+MD5sum: 9037eaac5db0441c85a3c4b0fcfb236c
+NeedsCompilation: yes
+Built: R 4.5.2; x86_64-pc-linux-gnu; 2026-12-08 16:16:00 UTC; unix
+File: sentry.sdk_0.1.2.tar.gz
+
+Package: sentry.sdk
+Version: 0.2.0
+Depends: R (>= 4.2)
+Imports: R6
+Suggests: lgr, plumber, testthat (>= 3.0.0), withr
+License: MIT + file LICENSE
+MD5sum: c1e05702119a16b8b3b61ec712e9fd11
+NeedsCompilation: yes
+Built: R 4.5.2; x86_64-pc-linux-gnu; 2026-12-09 11:45:11 UTC; unix
+File: sentry.sdk_0.2.0.tar.gz
+
+Package: sentry.sdk
+Version: 0.2.1
+Depends: R (>= 4.2)
+Imports: R6
+Suggests: lgr, plumber, testthat (>= 3.0.0), withr
+License: MIT + file LICENSE
+MD5sum: 5506f74af136da01b581308210ef95a3
+NeedsCompilation: yes
+Built: R 4.5.2; x86_64-pc-linux-gnu; 2026-12-09 12:06:02 UTC; unix
+File: sentry.sdk_0.2.1.tar.gz

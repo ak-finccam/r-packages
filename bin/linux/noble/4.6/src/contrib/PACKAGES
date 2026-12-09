@@ -48,6 +48,28 @@ Built: R 4.6.2; x86_64-pc-linux-gnu; 2026-12-08 17:26:52 UTC; unix
 File: Rblpapi_0.3.16.9004.tar.gz
 
 Package: sentry.sdk
+Version: 0.1.0
+Depends: R (>= 4.2)
+Imports: R6
+Suggests: lgr, plumber
+License: MIT + file LICENSE
+MD5sum: 501a595275fff5645ed7bc63131fa628
+NeedsCompilation: yes
+Built: R 4.6.1; x86_64-pc-linux-gnu; 2026-12-09 23:25:31 UTC; unix
+File: sentry.sdk_0.1.0.tar.gz
+
+Package: sentry.sdk
+Version: 0.1.1
+Depends: R (>= 4.2)
+Imports: R6
+Suggests: lgr, plumber
+License: MIT + file LICENSE
+MD5sum: d41159f950fad7ae4d0096024a0c6ba2
+NeedsCompilation: yes
+Built: R 4.6.1; x86_64-pc-linux-gnu; 2026-12-09 23:25:35 UTC; unix
+File: sentry.sdk_0.1.1.tar.gz
+
+Package: sentry.sdk
 Version: 0.1.2
 Depends: R (>= 4.2)
 Imports: R6

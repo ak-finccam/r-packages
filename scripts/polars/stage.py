@@ -50,6 +50,8 @@ def add_notices(original, destination, prefix):
 source = repo / "src/contrib" / f"polars_{args.version}.tar.gz"
 windows = repo / "bin/windows/contrib/4.5" / f"polars_{args.version}.zip"
 linux = repo / "bin/linux/noble/4.5/src/contrib" / f"polars_{args.version}.tar.gz"
+# The same file again, under the Linux folder without /bin/. See "Linux binaries" in README.md.
+linux_new = repo / "linux/noble/4.5/src/contrib" / f"polars_{args.version}.tar.gz"
 if not existing(source):
     add_notices(artifacts / source.name, source, "polars/inst/licenses/")
 if not existing(windows):
@@ -59,6 +61,8 @@ if not existing(windows):
             archive.write(path, "polars/licenses/" + path.name)
 if not existing(linux):
     shutil.copyfile(artifacts / f"polars_{args.version}_R_x86_64-pc-linux-gnu.tar.gz", linux)
+if not existing(linux_new):
+    shutil.copyfile(linux, linux_new)
 
 release_dir = work / "release-assets"
 release_dir.mkdir(exist_ok=True)
@@ -67,7 +71,7 @@ if not rust.exists():
     add_notices(artifacts / rust.name, rust, "licenses/")
 for path in notice_files:
     shutil.copyfile(path, release_dir / path.name)
-recipe["published"] = [{"path": path.relative_to(repo).as_posix(), "sha256": sha256(path), "bytes": path.stat().st_size} for path in [source, windows, linux]]
+recipe["published"] = [{"path": path.relative_to(repo).as_posix(), "sha256": sha256(path), "bytes": path.stat().st_size} for path in [source, windows, linux, linux_new]]
 recipe["rustMirror"] = {"url": f"https://github.com/ak-finccam/r-packages/releases/download/polars-{args.version}/{rust.name}", "sha256": sha256(rust), "bytes": rust.stat().st_size, "modifications": "Added license notices; the static library is unchanged."}
 recipe_path.parent.mkdir(exist_ok=True)
 recipe_path.write_text(json.dumps(recipe, indent=2) + "\n")

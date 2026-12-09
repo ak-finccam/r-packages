@@ -8,5 +8,11 @@ stopifnot(all(file.copy(file.path(sourceIndex, c("PACKAGES", "PACKAGES.gz", "PAC
 
 for (rMinorVersion in c("4.5", "4.6")) {
   tools::write_PACKAGES(file.path("bin/windows/contrib", rMinorVersion), type = "win.binary", latestOnly = FALSE, addFiles = TRUE)
-  tools::write_PACKAGES(file.path("bin/linux/noble", rMinorVersion, "src/contrib"), type = "source", latestOnly = FALSE, addFiles = TRUE, fields = "Built")
+  # The Linux binaries are in two folders with the same files. renv cannot install an older
+  # version from bin/linux/...: it maps that URL back to the repository root, which serves the
+  # source packages. linux/noble has no /bin/ segment. Engine branches before the switch still
+  # read bin/linux/noble.
+  for (linuxRoot in c("bin/linux/noble", "linux/noble")) {
+    tools::write_PACKAGES(file.path(linuxRoot, rMinorVersion, "src/contrib"), type = "source", latestOnly = FALSE, addFiles = TRUE, fields = "Built")
+  }
 }

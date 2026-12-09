@@ -5,7 +5,7 @@ Polars **1.15.0** is retained here for **Windows x86-64** and **Ubuntu Noble x86
 | Artifact | Location |
 |---|---|
 | Windows binaries | `bin/windows/contrib/4.5/polars_1.15.0.zip`, `bin/windows/contrib/4.6/polars_1.15.0.zip` |
-| Linux binaries | `bin/linux/noble/4.5/src/contrib/polars_1.15.0.tar.gz`, `bin/linux/noble/4.6/src/contrib/polars_1.15.0.tar.gz` |
+| Linux binaries | `linux/noble/4.5/src/contrib/polars_1.15.0.tar.gz`, `linux/noble/4.6/src/contrib/polars_1.15.0.tar.gz`, and the same files under `bin/linux/noble/` for older engine branches |
 | Source package | `src/contrib/polars_1.15.0.tar.gz` |
 | Prebuilt Rust library | [GitHub release polars-1.15.0](https://github.com/ak-finccam/r-packages/releases/tag/polars-1.15.0) |
 | Inputs, build image and SHA-256 checksums | [polars-1.15.0.json](polars-1.15.0.json) |
@@ -60,7 +60,7 @@ Use Python 3.11+, curl, R 4.5 and Docker; the Linux build requires access to fin
 
    Staging refuses to overwrite an existing archive unless it matches the recorded checksum. Keep previous versions and use a new version for changed package code. For a new release, copy the generated input/build metadata into `recipes/polars-$version.json` and record the tested image/dependencies. The index script retains all versions and excludes legacy Linux binary archives from the source index.
 
-   `stage.py` stages only the R 4.5 binaries, into the `4.5` folders. Never pass it a binary built with R 4.6. Copy the R 4.6 binaries by hand instead: the Windows zip from the workflow to `bin/windows/contrib/4.6/`, and the Linux build `polars_<version>_R_x86_64-pc-linux-gnu.tar.gz` to `bin/linux/noble/4.6/src/contrib/polars_<version>.tar.gz`. Then run `update-indexes.R`, which rebuilds the indexes of both R versions, and record the archives in the JSON's `r46` entry.
+   `stage.py` stages only the R 4.5 binaries, into the `4.5` folders. Never pass it a binary built with R 4.6. Copy the R 4.6 binaries by hand instead: the Windows zip from the workflow to `bin/windows/contrib/4.6/`, and the Linux build `polars_<version>_R_x86_64-pc-linux-gnu.tar.gz` to `linux/noble/4.6/src/contrib/polars_<version>.tar.gz` and to `bin/linux/noble/4.6/src/contrib/polars_<version>.tar.gz`. Then run `update-indexes.R`, which rebuilds the indexes of both R versions, and record the archives in the JSON's `r46` entry.
 
 5. Install the staged Windows/Linux binaries into fresh libraries and run `Rscript -e 'source("scripts/polars/smoke-test.R")'` with the verification library first in `.libPaths()`. Update its expected version when upgrading. Also verify an empty-cache `renv::restore()` from the hosted repository, so a warm cache cannot hide broken hosting.
 
@@ -74,6 +74,6 @@ The repository retains the source and both finished R binaries. The release reta
 
 Windows: `https://ak-finccam.github.io/r-packages`.
 
-Linux: `https://ak-finccam.github.io/r-packages/bin/linux/noble/<R minor version>`, such as `.../noble/4.6`.
+Linux: `https://ak-finccam.github.io/r-packages/linux/noble/<R minor version>`, such as `.../noble/4.6`.
 
 The Linux `src/contrib` directory deliberately serves **installed binary packages**, following the Linux repository convention; the archives contain a `Built` field and R installs them without compilation. Do not use this Linux URL on another distro/architecture/R minor version. Keep the root repository configured separately for source-only fork packages such as Rblpapi.
