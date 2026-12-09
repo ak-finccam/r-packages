@@ -5,6 +5,7 @@ Suggests: devtools (< 3.0.0), devtools (>= 2.5.2), rextendr (< 1.0.0),
         rextendr (>= 0.5.0)
 License: MIT + file LICENSE
 MD5sum: 496e3b75d4163a294b83c9e957a9ef47
+Built: R 4.6.1; aarch64-apple-darwin23; 2026-09-21 15:00:50 UTC; unix
 File: azidentity_1.1.0.tgz
 
 Package: azidentity
@@ -14,7 +15,28 @@ Suggests: devtools (< 3.0.0), devtools (>= 2.5.2), rextendr (< 1.0.0),
         rextendr (>= 0.5.0)
 License: MIT + file LICENSE
 MD5sum: d3c22ed0687eaa8b67b02ab153171407
+Built: R 4.6.1; aarch64-apple-darwin23; 2026-09-29 12:47:56 UTC; unix
 File: azidentity_1.2.0.tgz
+
+Package: sentry.sdk
+Version: 0.1.0
+Depends: R (>= 4.2)
+Imports: R6
+Suggests: lgr, plumber
+License: MIT + file LICENSE
+MD5sum: c3f8e8792fe9eae0860f3bb27fb8648c
+Built: R 4.6.1; aarch64-apple-darwin23; 2026-12-09 23:26:05 UTC; unix
+File: sentry.sdk_0.1.0.tgz
+
+Package: sentry.sdk
+Version: 0.1.1
+Depends: R (>= 4.2)
+Imports: R6
+Suggests: lgr, plumber
+License: MIT + file LICENSE
+MD5sum: a59c691abddf1b0e40575a855f369d2f
+Built: R 4.6.1; aarch64-apple-darwin23; 2026-12-09 23:26:24 UTC; unix
+File: sentry.sdk_0.1.1.tgz
 
 Package: sentry.sdk
 Version: 0.1.2
@@ -23,6 +45,7 @@ Imports: R6
 Suggests: lgr, plumber
 License: MIT + file LICENSE
 MD5sum: b33ebb1a6b3eb7e5e1b4f1770af022bc
+Built: R 4.6.1; aarch64-apple-darwin23; 2026-12-08 15:25:40 UTC; unix
 File: sentry.sdk_0.1.2.tgz
 
 Package: sentry.sdk
@@ -32,6 +55,7 @@ Imports: R6
 Suggests: lgr, plumber, testthat (>= 3.0.0), withr
 License: MIT + file LICENSE
 MD5sum: 972a4318c56b3a66f45fa132ff217ff7
+Built: R 4.6.1; aarch64-apple-darwin23; 2026-12-09 11:48:42 UTC; unix
 File: sentry.sdk_0.2.0.tgz
 
 Package: sentry.sdk
@@ -41,4 +65,5 @@ Imports: R6
 Suggests: lgr, plumber, testthat (>= 3.0.0), withr
 License: MIT + file LICENSE
 MD5sum: 0eac3aae1a8ef380cc0016e2022a027a
+Built: R 4.6.1; aarch64-apple-darwin23; 2026-12-09 12:04:22 UTC; unix
 File: sentry.sdk_0.2.1.tgz
