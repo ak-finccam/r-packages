@@ -1,0 +1,66 @@
+# Builds R 4.6 binaries of sentry.sdk 0.1.0 and 0.1.1 and uploads them as workflow artifacts.
+# It does not publish. The finccam/sentry-sdk-r releases of these versions built binaries for
+# R 4.5 only, so an engine branch that pins one of them cannot install it on R 4.6 without
+# Rust. The build uses the source packages retained in src/contrib.
+
+name: Build sentry.sdk 0.1.x for R 4.6
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/build-sentry-sdk-r-4.6.yml
+
+jobs:
+  build:
+    name: ${{ matrix.platform.name }} / sentry.sdk ${{ matrix.version }}
+    runs-on: ${{ matrix.platform.runner }}
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["0.1.0", "0.1.1"]
+        platform:
+          - name: ubuntu-24.04-x86_64
+            runner: ubuntu-24.04
+            rust: stable
+          - name: windows-x86_64
+            runner: windows-2022
+            rust: stable-x86_64-pc-windows-gnu
+          - name: macos-arm64
+            runner: macos-15
+            rust: stable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: src/contrib
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.6.1"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ matrix.platform.rust }}
+      - name: Install R6
+        run: Rscript -e "install.packages('R6', repos = 'https://cloud.r-project.org')"
+      - name: Build binary
+        run: |
+          set -euo pipefail
+          case "${{ matrix.version }}" in
+            0.1.0) sha=f6c56739a2cc253dca72f648afcb3fc833ee4d7912ff0e248bc204a68b5418a7 ;;
+            0.1.1) sha=3d09edce31a8a5a692a18b0582870416bc24d9c79265deb5a1f799981a9d365f ;;
+          esac
+          source="src/contrib/sentry.sdk_${{ matrix.version }}.tar.gz"
+          echo "$sha  $source" | sha256sum -c -
+          mkdir -p out library
+          cd out
+          R CMD INSTALL --build --no-multiarch --library=../library "../$source"
+          ls -l
+      - name: Smoke test
+        run: Rscript -e ".libPaths(c('library', .libPaths())); library(sentry.sdk); stopifnot(packageVersion('sentry.sdk') == '${{ matrix.version }}'); cat(packageDescription('sentry.sdk')\$Built, '\n')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sentry.sdk-${{ matrix.version }}-${{ matrix.platform.name }}-r-4.6
+          path: out/sentry.sdk_*
+          if-no-files-found: error
