@@ -79,3 +79,25 @@ MD5sum: 9037eaac5db0441c85a3c4b0fcfb236c
 NeedsCompilation: yes
 Built: R 4.5.2; x86_64-pc-linux-gnu; 2026-12-08 16:16:00 UTC; unix
 File: sentry.sdk_0.1.2.tar.gz
+
+Package: sentry.sdk
+Version: 0.2.0
+Depends: R (>= 4.2)
+Imports: R6
+Suggests: lgr, plumber, testthat (>= 3.0.0), withr
+License: MIT + file LICENSE
+MD5sum: c1e05702119a16b8b3b61ec712e9fd11
+NeedsCompilation: yes
+Built: R 4.5.2; x86_64-pc-linux-gnu; 2026-12-09 11:45:11 UTC; unix
+File: sentry.sdk_0.2.0.tar.gz
+
+Package: sentry.sdk
+Version: 0.2.1
+Depends: R (>= 4.2)
+Imports: R6
+Suggests: lgr, plumber, testthat (>= 3.0.0), withr
+License: MIT + file LICENSE
+MD5sum: 5506f74af136da01b581308210ef95a3
+NeedsCompilation: yes
+Built: R 4.5.2; x86_64-pc-linux-gnu; 2026-12-09 12:06:02 UTC; unix
+File: sentry.sdk_0.2.1.tar.gz

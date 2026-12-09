@@ -24,3 +24,21 @@ Suggests: lgr, plumber
 License: MIT + file LICENSE
 MD5sum: b33ebb1a6b3eb7e5e1b4f1770af022bc
 File: sentry.sdk_0.1.2.tgz
+
+Package: sentry.sdk
+Version: 0.2.0
+Depends: R (>= 4.2)
+Imports: R6
+Suggests: lgr, plumber, testthat (>= 3.0.0), withr
+License: MIT + file LICENSE
+MD5sum: 972a4318c56b3a66f45fa132ff217ff7
+File: sentry.sdk_0.2.0.tgz
+
+Package: sentry.sdk
+Version: 0.2.1
+Depends: R (>= 4.2)
+Imports: R6
+Suggests: lgr, plumber, testthat (>= 3.0.0), withr
+License: MIT + file LICENSE
+MD5sum: 0eac3aae1a8ef380cc0016e2022a027a
+File: sentry.sdk_0.2.1.tgz

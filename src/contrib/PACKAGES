@@ -122,3 +122,23 @@ License: MIT + file LICENSE
 MD5sum: 6beafc0f569937e3817e5b78a12a7e8c
 NeedsCompilation: yes
 File: sentry.sdk_0.1.2.tar.gz
+
+Package: sentry.sdk
+Version: 0.2.0
+Depends: R (>= 4.2)
+Imports: R6
+Suggests: lgr, plumber, testthat (>= 3.0.0), withr
+License: MIT + file LICENSE
+MD5sum: 897d3cf792470d77fb949958a1f99995
+NeedsCompilation: yes
+File: sentry.sdk_0.2.0.tar.gz
+
+Package: sentry.sdk
+Version: 0.2.1
+Depends: R (>= 4.2)
+Imports: R6
+Suggests: lgr, plumber, testthat (>= 3.0.0), withr
+License: MIT + file LICENSE
+MD5sum: 081bbfb4ff68ddc3d1fc6fc892a8cf1e
+NeedsCompilation: yes
+File: sentry.sdk_0.2.1.tar.gz
