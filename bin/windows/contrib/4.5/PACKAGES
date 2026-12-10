@@ -89,6 +89,16 @@ License: file LICENSE
 Archs: x64
 File: Rblpapi_0.3.16.9004.zip
 
+Package: Rblpapi
+Version: 0.3.16.9005
+Imports: Rcpp (>= 0.11.0), utils
+LinkingTo: Rcpp, BH
+Suggests: xts, zoo, data.table, simplermarkdown, tinytest, jsonlite,
+        RcppSimdJson
+License: file LICENSE
+Archs: x64
+File: Rblpapi_0.3.16.9005.zip
+
 Package: sentry.sdk
 Version: 0.1.0
 Depends: R (>= 4.2)
