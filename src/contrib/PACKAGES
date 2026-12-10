@@ -37,6 +37,20 @@ MD5sum: be5cb25d74b6acf8fba619e10cdc9840
 NeedsCompilation: no
 File: isocurrencies_0.1.0.tar.gz
 
+Package: odbc
+Version: 1.7.2.9001
+Depends: R (>= 4.2.0)
+Imports: bit64, blob (>= 1.2.0), cli, DBI (>= 1.0.0), hms, lifecycle,
+        methods, Rcpp (>= 0.12.11), rlang (>= 1.1.0), vctrs
+LinkingTo: Rcpp
+Suggests: connectcreds (>= 0.2.0), covr, DBItest, httr2, knitr,
+        magrittr, paws.common (>= 0.7.1), rmarkdown, RSQLite,
+        snowflakeauth, testthat (>= 3.0.0), tibble, withr
+License: MIT + file LICENSE
+MD5sum: a9e9bc4a68ce0555908aec6c995696ad
+NeedsCompilation: yes
+File: odbc_1.7.2.9001.tar.gz
+
 Package: polars
 Version: 1.15.0
 Depends: R (>= 4.3)
